@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Mock Interview Evaluator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">AI</div>
+          <div>
+            <strong>Interview Evaluator</strong>
+            <span>Practice cockpit</span>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item is-active" data-view="dashboard">Dashboard</button>
+          <button class="nav-item" data-view="resume">Resume</button>
+          <button class="nav-item" data-view="setup">Setup</button>
+          <button class="nav-item" data-view="interview">Interview</button>
+          <button class="nav-item" data-view="report">Report</button>
+          <button class="nav-item" data-view="analytics">Analytics</button>
+          <button class="nav-item" data-view="recruiter">Recruiter</button>
+          <button class="nav-item" data-view="admin">Admin</button>
+        </nav>
+
+        <div class="status-panel">
+          <span class="status-dot"></span>
+          <div>
+            <strong>Local prototype</strong>
+            <span>Mock AI engine active</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Full-scale final-year project blueprint</p>
+            <h1 id="viewTitle">Dashboard</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button" id="resetBtn" title="Reset demo state" aria-label="Reset demo state">R</button>
+            <button class="primary-button" data-jump="setup">New interview</button>
+          </div>
+        </header>
+
+        <section class="view is-active" id="dashboard">
+          <div class="metric-grid">
+            <article class="metric">
+              <span>Overall readiness</span>
+              <strong id="overallReadiness">78%</strong>
+              <small>Company fit improving</small>
+            </article>
+            <article class="metric">
+              <span>Latest score</span>
+              <strong id="latestScore">82</strong>
+              <small>+7 from previous</small>
+            </article>
+            <article class="metric">
+              <span>Integrity</span>
+              <strong id="integrityScore">96</strong>
+              <small>Low risk session</small>
+            </article>
+            <article class="metric">
+              <span>Resume status</span>
+              <strong id="resumeStatus">Ready</strong>
+              <small>Parsed and scored</small>
+            </article>
+          </div>
+
+          <div class="content-grid">
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Performance Trend</h2>
+                <span>Last 6 sessions</span>
+              </div>
+              <div class="bar-chart" id="trendChart" aria-label="Performance chart"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Learning Roadmap</h2>
+                <span>Personalized</span>
+              </div>
+              <ol class="roadmap" id="roadmapList"></ol>
+            </section>
+          </div>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Interview History</h2>
+              <button class="ghost-button" data-jump="report">Open report</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Role</th>
+                    <th>Company</th>
+                    <th>Score</th>
+                    <th>Focus</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="historyRows"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="resume">
+          <div class="two-column">
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Resume Input</h2>
+                <span>PDF text simulation</span>
+              </div>
+              <label class="file-box" for="resumeFile">
+                <input id="resumeFile" type="file" accept=".pdf,.txt" />
+                <strong>Upload resume</strong>
+                <span>Use a PDF or TXT file. TXT is parsed in this local prototype.</span>
+              </label>
+              <textarea id="resumeText" rows="12" aria-label="Resume text"></textarea>
+              <button class="primary-button" id="analyzeResumeBtn">Analyze resume</button>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2>AI Resume Analysis</h2>
+                <span id="resumeScoreLabel">Score 84</span>
+              </div>
+              <div class="score-ring" style="--score: 84">
+                <strong id="resumeScore">84</strong>
+                <span>resume score</span>
+              </div>
+              <div class="chip-group" id="skillChips"></div>
+              <div class="insight-list" id="resumeInsights"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="setup">
+          <form class="panel setup-form" id="setupForm">
+            <div class="panel-head">
+              <h2>Interview Setup</h2>
+              <span>Role, company, difficulty, duration, language</span>
+            </div>
+
+            <div class="form-grid">
+              <label>
+                <span>Target role</span>
+                <select id="roleSelect">
+                  <option>Java Developer</option>
+                  <option>Full Stack Developer</option>
+                  <option>Python Developer</option>
+                  <option>AI Engineer</option>
+                  <option>Data Analyst</option>
+                  <option>Cloud Engineer</option>
+                </select>
+              </label>
+              <label>
+                <span>Company</span>
+                <select id="companySelect">
+                  <option>Google</option>
+                  <option>Amazon</option>
+                  <option>Microsoft</option>
+                  <option>TCS</option>
+                  <option>Infosys</option>
+                  <option>Accenture</option>
+                </select>
+              </label>
+              <label>
+                <span>Difficulty</span>
+                <select id="difficultySelect">
+                  <option>Adaptive AI</option>
+                  <option>Easy</option>
+                  <option>Medium</option>
+                  <option>Hard</option>
+                </select>
+              </label>
+              <label>
+                <span>Duration</span>
+                <select id="durationSelect">
+                  <option value="15">15 Minutes</option>
+                  <option value="30">30 Minutes</option>
+                  <option value="45">45 Minutes</option>
+                  <option value="60">60 Minutes</option>
+                </select>
+              </label>
+              <label>
+                <span>Language</span>
+                <select id="languageSelect">
+                  <option>English</option>
+                  <option>Hindi</option>
+                  <option>Telugu</option>
+                </select>
+              </label>
+              <label>
+                <span>Question mix</span>
+                <select id="mixSelect">
+                  <option>Balanced</option>
+                  <option>Technical heavy</option>
+                  <option>HR heavy</option>
+                  <option>Coding heavy</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <label><input type="checkbox" id="voiceToggle" checked /> Voice analysis</label>
+              <label><input type="checkbox" id="integrityToggle" checked /> Integrity monitoring</label>
+              <label><input type="checkbox" id="followUpToggle" checked /> AI follow-ups</label>
+            </div>
+
+            <button class="primary-button" type="submit">Generate interview</button>
+          </form>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Generated Question Plan</h2>
+              <span id="questionPlanMeta">Adaptive AI</span>
+            </div>
+            <div class="question-list" id="questionPlan"></div>
+          </section>
+        </section>
+
+        <section class="view" id="interview">
+          <div class="interview-layout">
+            <section class="panel interview-stage">
+              <div class="interview-top">
+                <div>
+                  <span class="pill" id="questionType">Technical</span>
+                  <h2 id="currentQuestion"></h2>
+                </div>
+                <div class="timer" id="timer">15:00</div>
+              </div>
+              <textarea id="answerInput" rows="9" aria-label="Candidate answer"></textarea>
+              <div class="button-row">
+                <button class="ghost-button" id="prevQuestionBtn">Previous</button>
+                <button class="ghost-button" id="saveAnswerBtn">Auto-save now</button>
+                <button class="primary-button" id="nextQuestionBtn">Next</button>
+              </div>
+            </section>
+
+            <aside class="panel monitor-panel">
+              <div class="panel-head">
+                <h2>Live Signals</h2>
+                <span>Mock telemetry</span>
+              </div>
+              <div class="signal-list" id="signalList"></div>
+              <button class="primary-button" id="finishInterviewBtn">Finish interview</button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="report">
+          <div class="report-hero">
+            <div>
+              <p class="eyebrow">Performance report</p>
+              <h2 id="reportTitle">Full Stack Developer at Google</h2>
+              <span id="reportSummary">Strong technical base with communication polish needed.</span>
+            </div>
+            <button class="primary-button" id="downloadReportBtn">Download report</button>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric"><span>Technical</span><strong id="technicalScore">84</strong><small>Accuracy and depth</small></article>
+            <article class="metric"><span>Communication</span><strong id="communicationScore">76</strong><small>Fluency and structure</small></article>
+            <article class="metric"><span>Coding</span><strong id="codingScore">80</strong><small>Complexity and quality</small></article>
+            <article class="metric"><span>Confidence</span><strong id="confidenceScore">74</strong><small>Pace and clarity</small></article>
+          </div>
+
+          <div class="two-column">
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Strengths</h2>
+                <span>Detected</span>
+              </div>
+              <div class="insight-list" id="strengthList"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Improvements</h2>
+                <span>Recommended</span>
+              </div>
+              <div class="insight-list" id="weaknessList"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="analytics">
+          <div class="content-grid">
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Topic Performance</h2>
+                <span>Weak topic detection</span>
+              </div>
+              <div class="topic-list" id="topicList"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Readiness Scores</h2>
+                <span>Role and company</span>
+              </div>
+              <div class="readiness-grid">
+                <div><strong>81%</strong><span>Role readiness</span></div>
+                <div><strong>74%</strong><span>Company readiness</span></div>
+                <div><strong>88%</strong><span>Resume match</span></div>
+                <div><strong>69%</strong><span>System design</span></div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="recruiter">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Candidate Review</h2>
+              <span>Recruiter workspace</span>
+            </div>
+            <div class="candidate-grid" id="candidateGrid"></div>
+          </section>
+        </section>
+
+        <section class="view" id="admin">
+          <div class="content-grid">
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Question Bank</h2>
+                <span>Managed by admin</span>
+              </div>
+              <div class="admin-list" id="adminQuestionBank"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <h2>AI Configuration</h2>
+                <span>Runtime controls</span>
+              </div>
+              <label class="slider-label">
+                <span>Adaptive difficulty</span>
+                <input type="range" min="1" max="10" value="7" />
+              </label>
+              <label class="slider-label">
+                <span>Integrity strictness</span>
+                <input type="range" min="1" max="10" value="8" />
+              </label>
+              <label class="slider-label">
+                <span>Follow-up depth</span>
+                <input type="range" min="1" max="10" value="6" />
+              </label>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
